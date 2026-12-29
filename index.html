@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SportsWorld - Global Cricket, Football and Hockey News, Scores and Highlights.">
+<title>SportsWorld | Every Sport, Every Moment</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#0b1220;color:#fff}
+header{background:#111c30;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:27px;font-weight:bold;color:#b8ff48}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none}
+button{cursor:pointer;border:0;border-radius:7px;padding:10px 16px;background:#b8ff48;color:#101827;font-weight:bold}
+.hero{padding:65px 6%;background:linear-gradient(110deg,#172b40,#101827);text-align:center}
+.hero h1{font-size:42px;margin-bottom:15px}
+.hero p{color:#cbd5e1;margin-bottom:25px}
+section{padding:35px 6%}
+h2{margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:#172438;padding:22px;border-radius:12px;border:1px solid #293c50}
+.card h3{margin:12px 0}
+.card p{color:#cbd5e1;line-height:1.6}
+.emoji{font-size:38px}
+.tag{color:#b8ff48;font-size:12px;font-weight:bold}
+.score{font-size:18px;margin:12px 0}
+.muted{color:#aebdce}
+footer{text-align:center;padding:30px;background:#111c30;color:#aebdce}
+#status{color:#b8ff48;margin-top:12px}
+@media(max-width:600px){
+.hero h1{font-size:31px}
+header{justify-content:center}
+nav{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🏆 SportsWorld</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#sports">Sports</a>
+<a href="#scores">Scores</a>
+<a href="#schedule">2027 Schedule</a>
+<a href="#highlights">Highlights</a>
+</nav>
+<button onclick="changeLanguage()" id="lang">Bahasa Melayu</button>
+</header>
+
+<div class="hero" id="home">
+<h1 id="headline">One World. Every Sport.</h1>
+<p id="intro">Your global destination for Cricket, Football and Hockey.</p>
+<button onclick="document.getElementById('sports').scrollIntoView()">Explore Sports</button>
+</div>
+
+<section id="sports">
+<h2 id="sportsTitle">Explore Sports</h2>
+<div class="grid">
+<div class="card">
+<div class="emoji">🏏</div>
+<h3>Cricket</h3>
+<p>International cricket, T20, ODI, Test matches and tournaments.</p>
+</div>
+<div class="card">
+<div class="emoji">⚽</div>
+<h3>Football</h3>
+<p>Premier League, Champions League and international football.</p>
+</div>
+<div class="card">
+<div class="emoji">🏑</div>
+<h3>Hockey</h3>
+<p>International hockey, FIH tournaments and team updates.</p>
+</div>
+</div>
+</section>
+
+<section id="scores">
+<h2 id="scoreTitle">Live Scores & Results</h2>
+<div class="grid">
+<div class="card">
+<span class="tag">SCORE CENTRE</span>
+<h3>🏏 Cricket</h3>
+<p>Live cricket scores and match results will appear here.</p>
+</div>
+<div class="card">
+<span class="tag">SCORE CENTRE</span>
+<h3>⚽ Football</h3>
+<p>Football scores and match results will appear here.</p>
+</div>
+<div class="card">
+<span class="tag">SCORE CENTRE</span>
+<h3>🏑 Hockey</h3>
+<p>Hockey scores and match results will appear here.</p>
+</div>
+</div>
+<p id="status">Live sports data connection will be added in a later stage.</p>
+</section>
+
+<section id="schedule">
+<h2>📅 Sports Calendar 2027</h2>
+<div class="grid">
+<div class="card"><h3>January – March</h3><p>International sports calendar and fixtures.</p></div>
+<div class="card"><h3>April – June</h3><p>Cricket leagues and international competitions.</p></div>
+<div class="card"><h3>July – September</h3><p>Football, cricket and hockey events.</p></div>
+<div class="card"><h3>October – December</h3><p>Year-end tournaments and championships.</p></div>
+</div>
+<p class="muted">Official match dates will be added after fixture verification.</p>
+</section>
+
+<section id="highlights">
+<h2>🎬 Match Highlights</h2>
+<div class="grid">
+<div class="card"><div class="emoji">▶️</div><h3>Cricket Highlights</h3><p>Official match videos will be featured here.</p></div>
+<div class="card"><div class="emoji">▶️</div><h3>Football Highlights</h3><p>Official football highlights will be featured here.</p></div>
+<div class="card"><div class="emoji">▶️</div><h3>Hockey Highlights</h3><p>Official hockey highlights will be featured here.</p></div>
+</div>
+</section>
+
+<footer>
+<div class="logo">🏆 SportsWorld</div>
+<p>One World. Every Sport. Every Moment.</p>
+<p>© 2027 SportsWorld. All Rights Reserved.</p>
+</footer>
+
+<script>
+let malay=false;
+function changeLanguage(){
+malay=!malay;
+document.getElementById("lang").textContent=malay?"English":"Bahasa Melayu";
+document.getElementById("headline").textContent=malay?"Satu Dunia. Setiap Sukan.":"One World. Every Sport.";
+document.getElementById("intro").textContent=malay?"Destinasi anda untuk Kriket, Bola Sepak dan Hoki.":"Your global destination for Cricket, Football and Hockey.";
+document.getElementById("sportsTitle").textContent=malay?"Terokai Sukan":"Explore Sports";
+document.getElementById("scoreTitle").textContent=malay?"Skor Langsung dan Keputusan":"Live Scores & Results";
+}
+</script>
+
+</body>
+</html>
