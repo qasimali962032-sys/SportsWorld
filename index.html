@@ -3,35 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="SportsWorld - Global Cricket, Football and Hockey News, Scores and Highlights.">
-<title>SportsWorld | Every Sport, Every Moment</title>
+<meta name="description" content="SportsWorld - Cricket, Football, Hockey, Sports News, Scores and Highlights.">
+<title>SportsWorld - Global Sports Network</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#0b1220;color:#fff}
-header{background:#111c30;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{font-size:27px;font-weight:bold;color:#b8ff48}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none}
-button{cursor:pointer;border:0;border-radius:7px;padding:10px 16px;background:#b8ff48;color:#101827;font-weight:bold}
-.hero{padding:65px 6%;background:linear-gradient(110deg,#172b40,#101827);text-align:center}
-.hero h1{font-size:42px;margin-bottom:15px}
-.hero p{color:#cbd5e1;margin-bottom:25px}
-section{padding:35px 6%}
-h2{margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.card{background:#172438;padding:22px;border-radius:12px;border:1px solid #293c50}
-.card h3{margin:12px 0}
-.card p{color:#cbd5e1;line-height:1.6}
-.emoji{font-size:38px}
-.tag{color:#b8ff48;font-size:12px;font-weight:bold}
-.score{font-size:18px;margin:12px 0}
-.muted{color:#aebdce}
-footer{text-align:center;padding:30px;background:#111c30;color:#aebdce}
-#status{color:#b8ff48;margin-top:12px}
-@media(max-width:600px){
-.hero h1{font-size:31px}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#080f1c;--panel:#111e30;--green:#baff39;--muted:#a8b5c7}
+body{background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+header{background:#101b2c;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:1px solid #26364a}
+.logo{font-size:27px;font-weight:900;color:var(--green)}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-size:14px;color:#dce5ef}
+nav a:hover{color:var(--green)}
+.lang{background:var(--green);border:0;padding:11px 15px;border-radius:7px;font-weight:bold;cursor:pointer}
+.hero{padding:75px 6%;background:linear-gradient(100deg,#142a43,#101827 65%,#203b32);position:relative}
+.hero small{color:var(--green);font-weight:bold;letter-spacing:3px}
+.hero h1{font-size:48px;max-width:700px;margin:20px 0;line-height:1.15}
+.hero p{color:#d0d9e5;max-width:550px;line-height:1.8}
+.btn{display:inline-block;margin-top:25px;background:var(--green);color:#101827;padding:13px 22px;border-radius:6px;font-weight:bold}
+section{padding:45px 6%}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px;flex-wrap:wrap}
+.heading h2{font-size:25px}
+.heading span{color:var(--green);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid #26374c;border-radius:12px;padding:23px;transition:.2s}
+.card:hover{border-color:var(--green);transform:translateY(-3px)}
+.icon{font-size:40px}
+.card h3{margin:14px 0 9px}
+.card p{color:var(--muted);font-size:14px;line-height:1.7}
+.label{font-size:11px;color:var(--green);font-weight:bold;letter-spacing:1px}
+.score{font-size:22px;font-weight:bold;margin:15px 0}
+.score small{font-size:12px;color:var(--muted);font-weight:normal}
+.news{background:linear-gradient(130deg,#19344a,#111e30)}
+.news h3{font-size:20px}
+.date{font-size:12px;color:var(--green);margin-bottom:12px}
+.calendar{border-left:3px solid var(--green)}
+.calendar h3{margin-bottom:12px}
+.video{height:125px;background:linear-gradient(135deg,#243b55,#152438);border-radius:9px;display:grid;place-items:center;font-size:42px}
+footer{background:#101b2c;padding:35px 6%;text-align:center;color:var(--muted);line-height:2}
+footer .logo{margin-bottom:10px}
+#notice{color:var(--green);font-size:12px;margin-top:12px}
+@media(max-width:650px){
+.hero{padding:55px 6%}
+.hero h1{font-size:35px}
 header{justify-content:center}
-nav{justify-content:center}
+nav{justify-content:center;gap:15px}
+section{padding:32px 5%}
 }
 </style>
 </head>
@@ -40,101 +57,180 @@ nav{justify-content:center}
 <header>
 <div class="logo">🏆 SportsWorld</div>
 <nav>
-<a href="#home">Home</a>
-<a href="#sports">Sports</a>
-<a href="#scores">Scores</a>
-<a href="#schedule">2027 Schedule</a>
-<a href="#highlights">Highlights</a>
+<a href="#home" data-en="Home" data-ms="Utama">Home</a>
+<a href="#sports" data-en="Sports" data-ms="Sukan">Sports</a>
+<a href="#scores" data-en="Scores" data-ms="Skor">Scores</a>
+<a href="#news" data-en="News" data-ms="Berita">News</a>
+<a href="#calendar" data-en="2027 Calendar" data-ms="Kalendar 2027">2027 Calendar</a>
+<a href="#highlights" data-en="Highlights" data-ms="Sorotan">Highlights</a>
 </nav>
-<button onclick="changeLanguage()" id="lang">Bahasa Melayu</button>
+<button class="lang" onclick="toggleLang()">Bahasa Melayu</button>
 </header>
 
+<main>
 <div class="hero" id="home">
-<h1 id="headline">One World. Every Sport.</h1>
-<p id="intro">Your global destination for Cricket, Football and Hockey.</p>
-<button onclick="document.getElementById('sports').scrollIntoView()">Explore Sports</button>
+<small>THE GLOBAL SPORTS NETWORK</small>
+<h1 id="heroTitle">One World.<br>Every Sport. Every Moment.</h1>
+<p id="heroText">Your destination for global Cricket, Football and Hockey news, fixtures, results and official match highlights.</p>
+<a href="#sports" class="btn" id="explore">EXPLORE SPORTS →</a>
 </div>
 
 <section id="sports">
-<h2 id="sportsTitle">Explore Sports</h2>
+<div class="heading">
+<h2 id="sportsHeading">Explore Sports</h2>
+<span>01 / SPORTS</span>
+</div>
 <div class="grid">
 <div class="card">
-<div class="emoji">🏏</div>
+<div class="icon">🏏</div>
 <h3>Cricket</h3>
-<p>International cricket, T20, ODI, Test matches and tournaments.</p>
+<p>International Cricket, T20, ODI, Test matches, leagues and tournaments.</p>
 </div>
 <div class="card">
-<div class="emoji">⚽</div>
+<div class="icon">⚽</div>
 <h3>Football</h3>
-<p>Premier League, Champions League and international football.</p>
+<p>Premier League, Champions League, World Football and international fixtures.</p>
 </div>
 <div class="card">
-<div class="emoji">🏑</div>
+<div class="icon">🏑</div>
 <h3>Hockey</h3>
-<p>International hockey, FIH tournaments and team updates.</p>
+<p>International Hockey, FIH tournaments, teams and championship news.</p>
 </div>
 </div>
 </section>
 
 <section id="scores">
-<h2 id="scoreTitle">Live Scores & Results</h2>
+<div class="heading">
+<h2 id="scoresHeading">Match Centre</h2>
+<span>02 / SCORES</span>
+</div>
 <div class="grid">
 <div class="card">
-<span class="tag">SCORE CENTRE</span>
-<h3>🏏 Cricket</h3>
-<p>Live cricket scores and match results will appear here.</p>
+<div class="label">🏏 CRICKET</div>
+<h3>Cricket Score Centre</h3>
+<div class="score">LIVE DATA<br><small>Live score connection coming soon</small></div>
+<p>Follow international matches and tournament results.</p>
 </div>
 <div class="card">
-<span class="tag">SCORE CENTRE</span>
-<h3>⚽ Football</h3>
-<p>Football scores and match results will appear here.</p>
+<div class="label">⚽ FOOTBALL</div>
+<h3>Football Score Centre</h3>
+<div class="score">LIVE DATA<br><small>Live score connection coming soon</small></div>
+<p>Follow league matches and international results.</p>
 </div>
 <div class="card">
-<span class="tag">SCORE CENTRE</span>
-<h3>🏑 Hockey</h3>
-<p>Hockey scores and match results will appear here.</p>
+<div class="label">🏑 HOCKEY</div>
+<h3>Hockey Score Centre</h3>
+<div class="score">LIVE DATA<br><small>Live score connection coming soon</small></div>
+<p>Follow hockey matches and championship results.</p>
 </div>
 </div>
-<p id="status">Live sports data connection will be added in a later stage.</p>
+<p id="notice">Note: Live scores will appear after official sports data integration.</p>
 </section>
 
-<section id="schedule">
-<h2>📅 Sports Calendar 2027</h2>
-<div class="grid">
-<div class="card"><h3>January – March</h3><p>International sports calendar and fixtures.</p></div>
-<div class="card"><h3>April – June</h3><p>Cricket leagues and international competitions.</p></div>
-<div class="card"><h3>July – September</h3><p>Football, cricket and hockey events.</p></div>
-<div class="card"><h3>October – December</h3><p>Year-end tournaments and championships.</p></div>
+<section class="news" id="news">
+<div class="heading">
+<h2 id="newsHeading">Latest Sports News</h2>
+<span>03 / NEWS</span>
 </div>
-<p class="muted">Official match dates will be added after fixture verification.</p>
+<div class="grid">
+<div class="card">
+<div class="date">CRICKET NEWS</div>
+<h3>International Cricket Updates</h3>
+<p>News, team announcements and tournament coverage.</p>
+</div>
+<div class="card">
+<div class="date">FOOTBALL NEWS</div>
+<h3>Global Football Updates</h3>
+<p>League developments, club news and international football.</p>
+</div>
+<div class="card">
+<div class="date">HOCKEY NEWS</div>
+<h3>International Hockey Updates</h3>
+<p>Championship news, team updates and tournament coverage.</p>
+</div>
+</div>
+</section>
+
+<section id="calendar">
+<div class="heading">
+<h2 id="calendarHeading">2027 Sports Calendar</h2>
+<span>04 / FIXTURES</span>
+</div>
+<div class="grid">
+<div class="card calendar">
+<div class="label">JANUARY – MARCH</div>
+<h3>Q1 · 2027</h3>
+<p>International fixtures and seasonal tournaments.</p>
+</div>
+<div class="card calendar">
+<div class="label">APRIL – JUNE</div>
+<h3>Q2 · 2027</h3>
+<p>Cricket leagues and international sports events.</p>
+</div>
+<div class="card calendar">
+<div class="label">JULY – SEPTEMBER</div>
+<h3>Q3 · 2027</h3>
+<p>Football, hockey and cricket competitions.</p>
+</div>
+<div class="card calendar">
+<div class="label">OCTOBER – DECEMBER</div>
+<h3>Q4 · 2027</h3>
+<p>Year-end tournaments and championship fixtures.</p>
+</div>
+</div>
+<p id="notice">Official dates, venues and fixtures will be added after verification.</p>
 </section>
 
 <section id="highlights">
-<h2>🎬 Match Highlights</h2>
+<div class="heading">
+<h2 id="highlightsHeading">Video Highlights</h2>
+<span>05 / VIDEOS</span>
+</div>
 <div class="grid">
-<div class="card"><div class="emoji">▶️</div><h3>Cricket Highlights</h3><p>Official match videos will be featured here.</p></div>
-<div class="card"><div class="emoji">▶️</div><h3>Football Highlights</h3><p>Official football highlights will be featured here.</p></div>
-<div class="card"><div class="emoji">▶️</div><h3>Hockey Highlights</h3><p>Official hockey highlights will be featured here.</p></div>
+<div class="card">
+<div class="video">▶️</div>
+<h3>🏏 Cricket Highlights</h3>
+<p>Official cricket match highlights and videos.</p>
+</div>
+<div class="card">
+<div class="video">▶️</div>
+<h3>⚽ Football Highlights</h3>
+<p>Official football match highlights and videos.</p>
+</div>
+<div class="card">
+<div class="video">▶️</div>
+<h3>🏑 Hockey Highlights</h3>
+<p>Official hockey match highlights and videos.</p>
+</div>
 </div>
 </section>
+</main>
 
 <footer>
 <div class="logo">🏆 SportsWorld</div>
 <p>One World. Every Sport. Every Moment.</p>
+<p>Cricket | Football | Hockey</p>
+<p>English | Bahasa Melayu</p>
 <p>© 2027 SportsWorld. All Rights Reserved.</p>
 </footer>
 
 <script>
 let malay=false;
-function changeLanguage(){
+function toggleLang(){
 malay=!malay;
-document.getElementById("lang").textContent=malay?"English":"Bahasa Melayu";
-document.getElementById("headline").textContent=malay?"Satu Dunia. Setiap Sukan.":"One World. Every Sport.";
-document.getElementById("intro").textContent=malay?"Destinasi anda untuk Kriket, Bola Sepak dan Hoki.":"Your global destination for Cricket, Football and Hockey.";
-document.getElementById("sportsTitle").textContent=malay?"Terokai Sukan":"Explore Sports";
-document.getElementById("scoreTitle").textContent=malay?"Skor Langsung dan Keputusan":"Live Scores & Results";
+document.querySelectorAll("nav a").forEach(a=>{
+a.textContent=malay?a.dataset.ms:a.dataset.en;
+});
+document.querySelector(".lang").textContent=malay?"English":"Bahasa Melayu";
+document.getElementById("heroTitle").innerHTML=malay?"Satu Dunia.<br>Setiap Sukan. Setiap Detik.":"One World.<br>Every Sport. Every Moment.";
+document.getElementById("heroText").textContent=malay?"Destinasi anda untuk berita Kriket, Bola Sepak dan Hoki, jadual, keputusan dan sorotan rasmi.":"Your destination for global Cricket, Football and Hockey news, fixtures, results and official match highlights.";
+document.getElementById("explore").textContent=malay?"TEROKAI SUKAN →":"EXPLORE SPORTS →";
+document.getElementById("sportsHeading").textContent=malay?"Terokai Sukan":"Explore Sports";
+document.getElementById("scoresHeading").textContent=malay?"Pusat Perlawanan":"Match Centre";
+document.getElementById("newsHeading").textContent=malay?"Berita Sukan Terkini":"Latest Sports News";
+document.getElementById("calendarHeading").textContent=malay?"Kalendar Sukan 2027":"2027 Sports Calendar";
+document.getElementById("highlightsHeading").textContent=malay?"Sorotan Video":"Video Highlights";
 }
 </script>
-
 </body>
 </html>
